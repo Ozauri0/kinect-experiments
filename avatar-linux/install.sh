@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instalador de dependencias para "Lluvia Digital Interactiva" (Kinect v1).
+# Instalador de dependencias para el avatar 3D (Kinect v1).
 # Uso: bash install.sh
 # El script pide la contrasena de sudo de forma interactiva y segura.
 set -euo pipefail
@@ -52,4 +52,4 @@ echo "== [5/5] Verificacion =="
 .venv/bin/python -c "import freenect, cv2, numpy; print('Dependencias OK:', cv2.__version__, numpy.__version__)"
 echo
 echo "Listo. Conecta la Kinect (si estaba enchufada, desconectala y reconectala)"
-echo "y ejecuta: .venv/bin/python app.py"
+echo "y ejecuta: .venv/bin/python avatar.py --tilt 0"

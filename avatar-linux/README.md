@@ -1,9 +1,7 @@
 # Kinect: avatar que te imita
 
-Proyecto en Python para la Kinect de Xbox 360. Tiene dos demos:
-
-- **Avatar** (`avatar.py`): un robot 3D que copia tus movimientos.
-- **Lluvia digital** (`app.py`): gotas que caen y rebotan sobre tu silueta.
+Proyecto en Python para la Kinect de Xbox 360: un robot 3D que copia tus
+movimientos.
 
 ## Que necesitas
 
@@ -24,8 +22,6 @@ Pide tu contrasena. Al terminar, desconecta y vuelve a conectar la Kinect.
 
 ## Como se usa
 
-### Avatar
-
 ```bash
 .venv/bin/python avatar.py --tilt 0
 ```
@@ -42,18 +38,6 @@ Ponte a 2 o 3 metros, de frente y con el cuerpo entero a la vista.
 
 `--tilt` inclina la Kinect (de -27 a 27) para ajustar el encuadre.
 
-### Lluvia digital
-
-```bash
-.venv/bin/python app.py
-```
-
-| Tecla | Que hace |
-|---|---|
-| `+` / `-` | Aumenta o reduce la distancia que detecta |
-| `R` | Reinicia la lluvia |
-| `Q` o `Esc` | Salir |
-
 ## Librerias y por que se usan
 
 | Libreria | Para que sirve aqui |
@@ -62,8 +46,8 @@ Ponte a 2 o 3 metros, de frente y con el cuerpo entero a la vista.
 | **MediaPipe** | Encontrar tu cuerpo en la imagen (hombros, codos, rodillas...). La Kinect por si sola no lo hace en este proyecto. |
 | **Panda3D** | Dibujar el robot en 3D y mover sus articulaciones. |
 | **panda3d-gltf** | Convertir el modelo del robot a un formato que Panda3D entiende. |
-| **OpenCV** | Procesar la imagen (por ejemplo, aclararla si hay poca luz) y mostrar la lluvia digital. |
-| **NumPy** | Hacer rapido los calculos de posiciones, giros y particulas. |
+| **OpenCV** | Procesar la imagen antes de buscar tu cuerpo (por ejemplo, aclararla si hay poca luz). |
+| **NumPy** | Hacer rapido los calculos de posiciones y giros. |
 
 ## Si algo falla
 

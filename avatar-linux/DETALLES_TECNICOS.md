@@ -1,19 +1,6 @@
 # Detalles tecnicos
 
-Demostracion en Python 3 para Kinect v1 (Xbox 360). La camara de profundidad
-se convierte en una superficie de colision: las particulas caen, rebotan y se
-acumulan visualmente sobre la silueta u objetos cercanos.
-
-## Estructura de la demo
-
-1. `ParticleSystem` mantiene posicion, velocidad, radio y color de todas las
-   particulas en arrays NumPy.
-2. `KinectDepth` encapsula la llamada de `libfreenect` y devuelve el mapa de
-   profundidad en milimetros.
-3. `build_collision_mask` aplica un umbral de distancia y una operacion
-   morfologica para cerrar huecos del sensor.
-4. El bucle principal actualiza fisica, colorea profundidad y muestra el
-   resultado con OpenCV.
+Avatar 3D en Python que imita a la persona frente a una Kinect v1 (Xbox 360).
 
 ## Arch Linux / CachyOS
 
@@ -70,12 +57,8 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m pip install freenect
 python -c "import freenect, cv2, numpy; print('Dependencias OK')"
-python app.py
+python avatar.py --tilt 0
 ```
-
-Si la escena esta lejos, aumenta el rango con `python app.py
---depth-threshold 2200`. Las teclas `+` y `-` cambian el umbral durante la
-ejecucion; `R` reinicia las particulas y `Q` o `Esc` sale.
 
 ## Windows
 
@@ -101,39 +84,16 @@ Prueba y ejecuta desde la carpeta del proyecto:
 
 ```powershell
 python -c "import freenect, cv2, numpy; print('Dependencias OK')"
-python app.py
+python avatar.py
 ```
 
 Si Windows muestra un error de DLL, normalmente el controlador Zadig no es
 `libusbK`, falta la DLL en `PATH`, o se instalo un binding de 32 bits junto a
 Python de 64 bits.
 
-## Explicacion academica
-
-En cada frame, Kinect entrega una matriz `D` de profundidad. La mascara de
-colision se calcula matricialmente como `M = (D >= d_min) AND (D <= d_max)`;
-los valores cero o invalidos se descartan. `d_max` es el umbral interactivo:
-solo las superficies suficientemente cercanas se consideran obstaculos. Una
-operacion morfologica de cierre sobre `M` rellena pequenos huecos producidos
-por ruido o por puntos sin retorno del sensor.
-
-Cada particula tiene posicion `(x, y)` y velocidad `(vx, vy)`, almacenadas en
-vectores NumPy. La gravedad actualiza todas las velocidades y posiciones en
-una sola operacion. Despues, las coordenadas se convierten de pantalla a la
-rejilla 640x480 mediante escalado e indexacion avanzada: `M[y_pixel, x_pixel]`
-devuelve simultaneamente la colision de todas las particulas, sin recorrer la
-imagen con un bucle Python.
-
-Cuando una particula colisiona, se desplaza ligeramente fuera de la superficie
-y su velocidad vertical cambia de signo con amortiguacion. La perdida de
-energia y la friccion horizontal hacen que rebote varias veces y termine
-formando una acumulacion visual. El fondo usa el mismo mapa `D` coloreado por
-OpenCV, de modo que la silueta y la superficie que reciben la lluvia siguen
-siendo visibles mientras la mascara cambia en tiempo real.
-
 ## Avatar 3D con seguimiento de articulaciones (avatar.py)
 
-Segunda demo: un modelo rigged (RobotExpressive, CC0) imita en tiempo real
+Un modelo rigged (RobotExpressive, CC0) imita en tiempo real
 los movimientos de la persona frente a la Kinect. La Kinect v1 solo entrega
 RGB y profundidad, asi que el esqueleto se estima con MediaPipe Pose y la
 profundidad de la Kinect situa a la persona en la sala.
@@ -239,12 +199,6 @@ los nombres de huesos del diccionario `RIG` en `avatar.py`.
 
 ## Limitaciones conocidas
 
-- `libfreenect` entrega la profundidad sin un esqueleto ni segmentacion
-  semantica; el umbral considera cercanos tanto al usuario como a objetos.
-- El valor de milimetros depende del modo y de la calibracion del sensor. El
-  control del umbral existe para ajustar la escena real.
-- La salida esperada es aproximadamente 30 FPS, pero USB, CPU y numero de
-  particulas influyen. Para equipos modestos usa `--particles 800`.
 - `avatar.py`: no se capturan dedos ni el giro del antebrazo, y la pose
   funciona mejor con la persona de frente y bien iluminada. Si la persona
   se da la vuelta, MediaPipe puede confundir izquierda y derecha.

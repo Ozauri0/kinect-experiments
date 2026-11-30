@@ -1,6 +1,6 @@
 # Reporte de librerias y compatibilidad
 
-Fecha: 2026-11-30. Proyecto: Kinect v1 (lluvia de particulas y avatar 3D).
+Fecha: 2026-11-30. Proyecto: avatar 3D con Kinect v1.
 
 ## Resumen
 
@@ -17,12 +17,12 @@ instalacion desde cero.
 
 | Libreria | Version probada | Para que se usa | Usada en | Licencia | Linux | Windows x64 |
 |---|---|---|---|---|---|---|
-| numpy | 2.5.2 | Calculo vectorial, rotaciones, particulas | app, avatar, tools | BSD-3 y otras permisivas | Wheel | Wheel |
-| opencv-python | 5.0.0.93 | Imagen, ventanas, realce de la camara | app, avatar | Apache 2.0 | Wheel | Wheel |
+| numpy | 2.5.2 | Calculo vectorial y rotaciones | avatar, tools | BSD-3 y otras permisivas | Wheel | Wheel |
+| opencv-python | 5.0.0.93 | Realce y vista de la camara | avatar | Apache 2.0 | Wheel | Wheel |
 | mediapipe | 1.0.1 | Estimacion de pose (33 puntos) | avatar | Apache 2.0 | Wheel | Wheel |
 | panda3d | 1.10.16 | Render 3D y esqueleto del robot | avatar | BSD modificada | Wheel | Wheel |
 | panda3d-gltf | 1.3.0 | Convertir `.glb` a `.bam` (solo preparacion) | tools | BSD-3 | Python puro | Python puro |
-| freenect | 0.1.0 | Binding de Python para la Kinect | app, avatar | MIT | Se compila | **Se compila; ver abajo** |
+| freenect | 0.1.0 | Binding de Python para la Kinect | avatar | MIT | Se compila | **Se compila; ver abajo** |
 
 De la biblioteca estandar: argparse, dataclasses, json, pathlib, struct, sys,
 threading, time, typing.
@@ -61,7 +61,7 @@ Version de Python probada: 3.14.9.
 Alternativas si se necesita Windows: usar WSL no es recomendable (requiere
 reenviar el USB). Lo mas viable es compilar libfreenect y el binding, o cambiar
 la captura a OpenNI2 / Kinect SDK 1.8 (la clase `KinectSource` de `avatar.py`
-concentra la captura; `set_tilt` y `app.py` tambien usan freenect).
+concentra la captura; `set_tilt` tambien usa freenect).
 
 ## Observaciones
 
