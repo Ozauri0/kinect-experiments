@@ -2,94 +2,9 @@
 
 Avatar 3D en Python que imita a la persona frente a una Kinect v1 (Xbox 360).
 
-## Arch Linux / CachyOS
+## Instalacion
 
-Se necesita una Kinect v1 con su adaptador de alimentacion y datos USB. La
-biblioteca no esta en los repositorios oficiales de Arch; actualmente se
-instala desde AUR. No existe un paquete AUR llamado `python-freenect`: el
-binding Python se instala desde PyPI despues de instalar la biblioteca nativa.
-
-Forma recomendada: ejecuta el instalador incluido y teclea la contrasena de
-`sudo` cuando el sistema la solicite.
-
-```bash
-bash install.sh
-```
-
-Si prefieres hacerlo manualmente, los pasos son:
-
-```bash
-sudo pacman -Syu
-sudo pacman -S --needed python python-pip python-numpy python-opencv base-devel cmake libusb
-paru -S libfreenect
-# Alternativa equivalente:
-# yay -S libfreenect
-```
-
-Si `paru -S libfreenect` falla al compilar el wrapper con la version de
-Python instalada (frecuente con Python 3.14), `install.sh` compila solo la
-biblioteca nativa sin wrapper Python y el binding se instala despues desde
-PyPI dentro del entorno virtual.
-
-Para permitir acceso sin root, localizar el identificador USB con
-`lsusb` y crear una regla, sustituyendo `045e` y `02b0` si la salida de
-`lsusb` muestra valores diferentes:
-
-```bash
-sudo pacman -S --needed usbutils
-lsusb
-sudo install -d /etc/udev/rules.d
-sudo sh -c 'printf "%s\n" \
-  "SUBSYSTEM==\"usb\", ATTR{idVendor}==\"045e\", ATTR{idProduct}==\"02ae\", MODE=\"0666\"" \
-  "SUBSYSTEM==\"usb\", ATTR{idVendor}==\"045e\", ATTR{idProduct}==\"02b0\", MODE=\"0666\"" \
-  "SUBSYSTEM==\"usb\", ATTR{idVendor}==\"045e\", ATTR{idProduct}==\"02ad\", MODE=\"0666\"" \
-  > /etc/udev/rules.d/51-kinect.rules'
-sudo udevadm control --reload-rules
-sudo udevadm trigger
-```
-
-Desconecta y conecta la Kinect despues de recargar las reglas. Prueba primero
-la importacion y luego ejecuta:
-
-```bash
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install freenect
-python -c "import freenect, cv2, numpy; print('Dependencias OK')"
-python avatar.py --tilt 0
-```
-
-## Windows
-
-1. Instala Python 3 de 64 bits y marca **Add Python to PATH**.
-2. Conecta la Kinect directamente al equipo, no a un hub sin alimentacion.
-3. Instala [Zadig](https://zadig.akeo.ie/), activa `Options > List All Devices`,
-   selecciona el dispositivo USB de Kinect y reemplaza su controlador por
-   **libusbK**. No reemplaces el controlador de teclado, raton o webcam.
-4. En PowerShell, crea un entorno e instala los paquetes Python:
-
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pip install freenect
-```
-
-`freenect` no publica paquetes precompilados (wheel): hay que compilarlo, y es
-probable que falle en Windows sin ajustes. Ver `REPORTE_LIBRERIAS.md`.
-
-Prueba y ejecuta desde la carpeta del proyecto:
-
-```powershell
-python -c "import freenect, cv2, numpy; print('Dependencias OK')"
-python avatar.py
-```
-
-Si Windows muestra un error de DLL, normalmente el controlador Zadig no es
-`libusbK`, falta la DLL en `PATH`, o se instalo un binding de 32 bits junto a
-Python de 64 bits.
+Ver la guia para Linux y Windows en [README.md](README.md).
 
 ## Avatar 3D con seguimiento de articulaciones (avatar.py)
 
